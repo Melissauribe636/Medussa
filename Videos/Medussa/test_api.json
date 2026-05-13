@@ -1,0 +1,28 @@
+{
+  "results": [
+    {
+      "oil_machine_type": "",
+      "is_vip": "Normal",
+      "power_type": "",
+      "morphology": "",
+      "transport_type": "",
+      "parent_site": "",
+      "access_type": "URBANO",
+      "site_priority": "J1",
+      "site_type": "Normal",
+      "site_stage": "",
+      "projectid": "TLF_project",
+      "project_name": "Colombia Telefonica Project",
+      "city": "",
+      "department": "",
+      "subzone": "",
+      "city_name": "",
+      "department_name": "",
+      "subzone_name": "",
+      "site_maintainer": "1016104204",
+      "battery_type": ""
+    }
+  ],
+  "start": 0,
+  "total": 6639
+}

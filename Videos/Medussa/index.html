@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medussa Dashboard v2.5</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- MarkerCluster CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <button id="toggle-panel-btn" class="glass-btn">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+    </button>
+
+    <div id="controls-panel" class="panel-hidden">
+        <button id="close-panel-btn" class="close-btn">&times;</button>
+        <div class="panel-header">
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <div>
+                    <h1>Medussa</h1>
+                    <p id="header-datetime"
+                        style="font-size: 11px; color: var(--text-muted); font-weight: 500; margin: 0;"></p>
+                </div>
+            </div>
+            <div id="api-status" class="api-connection-status">
+                <span id="api-status-dot" class="live-dot"></span>
+                <span id="api-status-text">Sistema en Línea</span>
+            </div>
+        </div>
+
+        <!-- Layer Selector (Reorganized for consistency) -->
+        <div class="layer-controls-section" style="border-top: none; padding-top: 0; margin-bottom: 20px;">
+            <h4 class="layer-controls-section-title">Capas de Red</h4>
+            <div class="filter-group">
+                <div class="input-row"
+                    style="flex-wrap: wrap; gap: 15px; padding: 10px; background: #f8fafc; border-radius: 8px; border: 1px solid var(--border-color);">
+                    <label
+                        style="font-weight: 600; font-size: 13px; color: var(--primary-color); cursor: pointer; display: flex; align-items: center; gap: 6px;">
+                        <input type="checkbox" id="chk-layer-topology" checked> Topología
+                    </label>
+                    <label
+                        style="font-weight: 600; font-size: 13px; color: var(--text-color); cursor: pointer; display: flex; align-items: center; gap: 6px;">
+                        <input type="checkbox" id="chk-layer-status"> Backlog
+                    </label>
+                    <label
+                        style="font-weight: 600; font-size: 13px; color: var(--text-color); cursor: pointer; display: flex; align-items: center; gap: 6px;">
+                        <input type="checkbox" id="chk-layer-geo"> Geo
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Búsqueda Global (Siempre visible) -->
+        <div id="global-search-controls" class="layer-controls-section" style="border-top: none; padding-top: 0;">
+            <h4 class="layer-controls-section-title">Búsqueda Global</h4>
+            <div class="filter-group">
+                <label for="site-input">
+                    <span class="label-icon">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </span>
+                    1. Search Site ID
+                </label>
+                <div class="input-row">
+                    <input type="text" id="site-input" class="search-input" placeholder="Type Exact Site ID..."
+                        autocomplete="off" />
+                    <button id="btn-search-site" class="btn-primary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="filter-group mt-3">
+                <label for="name-input">
+                    <span class="label-icon">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                            <circle cx="12" cy="7" r="4" />
+                        </svg>
+                    </span>
+                    2. Buscar por Nombre de Sitio
+                </label>
+                <div class="input-row">
+                    <input type="text" id="name-input" class="search-input" placeholder="Ej: Tienda Norte..."
+                        autocomplete="off" list="name-options" />
+                    <datalist id="name-options"></datalist>
+                    <button id="btn-search-name" class="btn-primary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="filter-group mt-3">
+                <label for="cm-input">
+                    <span class="label-icon">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <polyline points="16 11 18 13 22 9" />
+                        </svg>
+                    </span>
+                    3. Buscar por CM / Ticket ID
+                </label>
+                <div class="input-row">
+                    <input type="text" id="cm-input" class="search-input" placeholder="Ej: CM123 o Ticket..."
+                        autocomplete="off" />
+                    <button id="btn-search-cm" class="btn-primary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <button id="clear-filters" class="btn-clear">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                    <line x1="10" y1="11" x2="10" y2="17"></line>
+                    <line x1="14" y1="11" x2="14" y2="17"></line>
+                </svg>
+                Clear Filters & Show All
+            </button>
+        </div>
+
+        <div id="topology-controls" class="layer-controls-section">
+            <h4 class="layer-controls-section-title">Leyenda de Topología</h4>
+            <div class="legend-group">
+                <div id="legend-container">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #fb923c; border-radius: 50%;"></div>
+                        <span>Parent Site (Naranja)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #60a5fa; border-radius: 50%;"></div>
+                        <span>Site ID / Child (Azul claro)</span>
+                    </div>
+                    <div class="legend-item" id="legend-focused" style="display:none;">
+                        <div class="legend-color" style="background-color: #f59e0b; border-radius: 50%;"></div>
+                        <span>⭐ Sitio Buscado (Dorado)</span>
+                    </div>
+                    <div class="legend-item" id="legend-ancestor" style="display:none;">
+                        <div class="legend-color" style="background-color: #fb923c; border-radius: 4px;"></div>
+                        <span>🔺 Ancestros / Línea naranja (- - -)</span>
+                    </div>
+                    <div class="legend-item" id="legend-descendant" style="display:none;">
+                        <div class="legend-color" style="background-color: #60a5fa; border-radius: 4px;"></div>
+                        <span>🔵 Descendientes / Línea azul (───)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #9333ea; border-radius: 50%;"></div>
+                        <span>📡 Sitio Indoor (Morado)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="status-filters" class="layer-controls-section"
+            style="border-top: 1px solid var(--border-color); margin-top: 10px; padding-top: 15px;">
+            <div class="filter-group">
+                <label>Filtros por Afectación</label>
+                <div class="input-row" style="flex-wrap: wrap; gap: 10px;">
+                    <label style="font-weight: 500; font-size: 13px; color: #eab308; cursor:pointer;"><input type="checkbox" id="chk-performance" checked> Performance</label>
+                    <label style="font-weight: 500; font-size: 13px; color: #ef4444; cursor:pointer;"><input type="checkbox" id="chk-total" checked> Totales</label>
+                    <label style="font-weight: 500; font-size: 13px; color: #f97316; cursor:pointer;"><input type="checkbox" id="chk-parcial" checked> Parciales</label>
+                    <label style="font-weight: 500; font-size: 13px; color: #94a3b8; cursor:pointer;"><input type="checkbox" id="chk-otros" checked> Otros</label>
+                    <label style="font-weight: 500; font-size: 13px; color: #9333ea; cursor:pointer;"><input type="checkbox" id="chk-das" checked> Indoor</label>
+                </div>
+            </div>
+            <div class="filter-group">
+                <label>Categoría Proveedor</label>
+                <div class="input-row" style="flex-wrap: wrap; gap: 10px;">
+                    <label style="font-weight: 700; font-size: 13px; color: #a855f7; cursor:pointer; display: flex; align-items: center; gap: 6px;">
+                        <input type="checkbox" id="chk-esco" checked> ESCO
+                    </label>
+                    <label style="font-weight: 700; font-size: 13px; color: #3b82f6; cursor:pointer; display: flex; align-items: center; gap: 6px;">
+                        <input type="checkbox" id="chk-comercial" checked> COMERCIAL
+                    </label>
+                </div>
+            </div>
+
+            <div class="filter-group mt-3" id="status-summary-panel">
+                <h3
+                    style="font-size: 14px; margin-bottom: 12px; color: var(--text-color); font-weight: 700; display: flex; align-items: center; gap: 6px;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    Resumen de Backlog
+                    <span id="backlog-status-badge" class="status-badge status-black">En línea</span>
+                    <span id="api-sync-time" style="font-size: 9px; color: var(--text-muted); font-weight: 500; margin-left: auto;">API: --:--</span>
+                </h3>
+                <div id="summary-totals"
+                    style="margin-bottom: 16px; font-size: 13px; font-weight: 500; color: var(--text-color);">
+                    <!-- Totals will be injected here -->
+                </div>
+                <h4
+                    style="font-size: 12px; margin-bottom: 8px; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">
+                    Top Municipios</h4>
+                <div id="summary-municipios"
+                    style="font-size: 12px; color: var(--text-color); max-height: 140px; overflow-y: auto; background: #f8fafc; padding: 10px; border-radius: 8px; border: 1px solid var(--border-color);">
+                    <!-- Municipios will be injected here -->
+                </div>
+            </div>
+        </div>
+
+        <div id="status-controls" style="display:none;"></div>
+
+        <div id="geo-controls" class="layer-controls-section" style="display:none;">
+            <h4 class="layer-controls-section-title">Filtros de Geo</h4>
+            <div class="filter-group">
+                <label>Buscar por Dirección</label>
+                <div class="input-row">
+                    <input type="text" id="geo-address-input" placeholder="Ej: Bogotá, Colombia">
+                    <button id="btn-geo-search">🔍</button>
+                </div>
+                <button id="btn-get-location" class="secondary-btn" style="width: 100%; margin-top: 10px;">Usar mi
+                    Ubicación</button>
+            </div>
+            <div id="geo-radius-group" class="filter-group" style="margin-top: 15px; display: none;">
+                <label style="display: flex; justify-content: space-between;">
+                    Radio de búsqueda: <span id="radius-value" style="font-weight: 700; color: var(--primary-color);">1
+                        km</span>
+                </label>
+                <input type="range" id="radius-slider" min="1" max="250" value="1" style="width: 100%;">
+            </div>
+            <div id="geo-status" class="status-badge status-online"
+                style="display: none; width: 100%; margin-top: 10px; padding: 10px; white-space: normal; line-height: 1.4;">
+            </div>
+
+            <div class="legend-group" id="geo-legend" style="display:none; margin-top: 20px;">
+                <h4 style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 10px;">
+                    Leyenda Geo</h4>
+                <div class="legend-item">
+                    <div class="legend-color" style="background:#8b5cf6;"></div>
+                    <span>📍 Tu ubicación</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background:#ef4444;"></div>
+                    <span style="color:#b91c1c; font-weight:700;">Falla Activa (Backlog)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background:#06b6d4;"></div>
+                    <span>Sitio Operativo</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="refresh-controls" style="margin-top: auto; padding-top: 20px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <input type="checkbox" id="chk-auto-refresh">
+                    <label for="chk-auto-refresh"
+                        style="font-size: 12px; font-weight: 700; color: var(--text-muted); cursor: pointer;">AUTO-REFRESH</label>
+                </div>
+                <div id="last-update-time" style="font-size: 10px; color: var(--text-muted); font-weight: 600;"></div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+                <select id="refresh-interval" class="search-input" style="flex: 1; height: 36px; padding: 0 8px;">
+                    <option value="60000">1 min</option>
+                    <option value="300000" selected>5 min</option>
+                    <option value="600000">10 min</option>
+                </select>
+                <button id="btn-actualizar" class="btn-primary"
+                    style="height: 36px; width: 36px; display: flex; align-items: center; justify-content: center;"
+                    title="Actualizar ahora">
+                    <svg class="refresh-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="23 4 23 10 17 10"></polyline>
+                        <polyline points="1 20 1 14 7 14"></polyline>
+                        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                    </svg>
+                </button>
+            </div>
+            <div id="refresh-progress-container" style="display: none; margin-top: 10px;">
+                <div style="height: 4px; width: 100%; background: #e2e8f0; border-radius: 2px; overflow: hidden;">
+                    <div id="refresh-progress-bar"
+                        style="height: 100%; width: 0%; background: var(--primary-color); transition: width 1s linear;">
+                    </div>
+                </div>
+                <div id="refresh-status-text"
+                    style="font-size: 9px; color: var(--text-muted); text-align: right; margin-top: 4px; font-weight: 700; text-transform: uppercase;">
+                    Listo</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="map"></div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+
+    <!-- Polyline Decorator JS -->
+    <script src="https://cdn.jsdelivr.net/npm/leaflet-polylinedecorator@1.1.0/leaflet.polylineDecorator.js"></script>
+
+    <script src="data.js"></script>
+    <script src="status_data.js"></script>
+    <script src="app.js"></script>
+
+</body>
+
+</html>
