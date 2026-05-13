@@ -1,0 +1,9 @@
+{
+  "name": "medussa-dashboard",
+  "version": "2.5.0",
+  "description": "Dashboard Medussa - Topología y Backlog",
+  "scripts": {
+    "start": "npx http-server ./",
+    "deploy": "npx vercel --prod"
+  }
+}

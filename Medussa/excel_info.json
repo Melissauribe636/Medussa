@@ -1,0 +1,68 @@
+{
+    "columns": [
+        "Site ID*",
+        "Site Name*",
+        "Region(Site)*",
+        "FM Office*",
+        "Longitude",
+        "Latitude",
+        "Site Stage Label",
+        "Site Type Label",
+        "Parent Site",
+        "Project Name",
+        "Site Address",
+        "City",
+        "Department"
+    ],
+    "total_rows": 36073,
+    "null_longitude": 788,
+    "null_latitude": 788,
+    "null_parent": 29195,
+    "sample": [
+        {
+            "Site ID*": "MLB_TBOY_510585",
+            "Site Name*": "BOY_ACERIAS_PAZ_DEL_RIO",
+            "Region(Site)*": "Andina",
+            "FM Office*": "East_Boyac\u00e1",
+            "Longitude": -72.8792,
+            "Latitude": 5.75984,
+            "Site Stage Label": "Operativa",
+            "Site Type Label": "Normal",
+            "Parent Site": "",
+            "Project Name": "563471D",
+            "Site Address": "FINCA LA REFORMA UBICADO EN LA VEREDA SAN JOSE",
+            "City": "Sogamoso",
+            "Department": "Boyac\u00e1"
+        },
+        {
+            "Site ID*": "UU634",
+            "Site Name*": "LA ALBANIA BARRANCA",
+            "Region(Site)*": "Andina",
+            "FM Office*": "East_Barranca",
+            "Longitude": -73.76879,
+            "Latitude": 6.94766,
+            "Site Stage Label": "Apagado",
+            "Site Type Label": "Normal",
+            "Parent Site": "",
+            "Project Name": "563471D",
+            "Site Address": "Corregimiento El Centro Ecopetrol",
+            "City": "Medellin",
+            "Department": "Antioquia"
+        },
+        {
+            "Site ID*": "MLD_TMED_550502",
+            "Site Name*": "PARQUE MORAVIA",
+            "Region(Site)*": "Andina",
+            "FM Office*": "NW_Medellin",
+            "Longitude": -75.56396,
+            "Latitude": 6.27554,
+            "Site Stage Label": "Apagado",
+            "Site Type Label": "Normal",
+            "Parent Site": "",
+            "Project Name": "563471D",
+            "Site Address": "Carrera 51 C # 81 - 15",
+            "City": "Medellin",
+            "Department": "Antioquia"
+        }
+    ]
+}

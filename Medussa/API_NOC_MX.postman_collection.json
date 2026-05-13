@@ -1,0 +1,113 @@
+{
+  "info": {
+    "_postman_id": "18c84a18-99c0-4fd0-be1b-0f9862e8046d",
+    "name": "API_NOC_MX",
+    "description": "API NOC",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "41709937"
+  },
+  "item": [
+    {
+      "name": "cmdb_site_NOC_mx",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "YS/R`Z8skEU@&6p-%/&[lS2;nwgsEnW@Y+mqTj?c",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "104a|18itHcDMQ8NiLGiOxfOL",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"start\": 0,\r\n  \"limit\": 10,\r\n  \"site_id\": \"\",\r\n  \"site_name\": \"\",\r\n  \"projectid\": \"563471D\",\r\n  \"active\": \"1\",\r\n  \"dir\": \"\",\r\n  \"sort\": \"\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://104a-mx.teleows.com/adc-intg/api/rest/v1/Third-Party_OM_Integration/Mobile_API/mobile_api_NOC/cmdb_site",
+          "protocol": "https",
+          "host": [
+            "104a-mx",
+            "teleows",
+            "com"
+          ],
+          "path": [
+            "adc-intg",
+            "api",
+            "rest",
+            "v1",
+            "Third-Party_OM_Integration",
+            "Mobile_API",
+            "mobile_api_NOC",
+            "cmdb_site"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "tt_troubleticket_NOC_mx",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "YS/R`Z8skEU@&6p-%/&[lS2;nwgsEnW@Y+mqTj?c",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "104a|18itHcDMQ8NiLGiOxfOL",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"priority\": \"\",\r\n  \"alarmname\": \"\",\r\n  \"advancedQuery\": \"\",\r\n  \"affected_service\": \"\",\r\n  \"businessstatus\": \"\",\r\n  \"category\": \"\",\r\n  \"city\": \"\",\r\n  \"creator\": \"\",\r\n  \"create_mode\": \"\",\r\n  \"createtime\": \"\",\r\n  \"createtime_start\": \"\",\r\n  \"createtime_end\": \"\",\r\n  \"closetime\": \"\",\r\n  \"c_tt_pre_supplier\": \"\",\r\n  \"customer_description\": \"\",\r\n  \"currentoperator\": \"\",\r\n  \"department\": \"\",\r\n  \"deviceid\": \"\",\r\n  \"domain\": \"\",\r\n  \"faultfirstoccurtime\": \"\",\r\n  \"faultresolvingtime\": \"\",\r\n  \"impact\": \"\",\r\n  \"network\": \"\",\r\n  \"networktype\": \"\",\r\n  \"orderid\": \"\",\r\n  \"orderid_thirdparty_ows\": \"\",\r\n  \"servicenow_id\": \"\",\r\n  \"servicenow_id_multi\": \"\",\r\n  \"siteid\": \"\",\r\n  \"sitename\": \"\",\r\n  \"siteregion\": \"\",\r\n  \"subcategory\": \"\",\r\n  \"supplier\": \"\",\r\n  \"procupdatedes\": \"\",\r\n  \"ticketid\": \"\",\r\n  \"ticketdetail\": \"\",\r\n  \"ticketstatus\": \"\",\r\n  \"ticketstate\": \"\",\r\n  \"diagnosedescription\": \"\",\r\n  \"closeacceptdes\": \"\",\r\n  \"tt_source\": \"\",\r\n  \"start\": \"\",\r\n  \"limit\": \"\",\r\n  \"dir\": \"\",\r\n  \"sort\": \"\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://104a-mx.teleows.com/adc-intg/api/rest/v1/Third-Party_OM_Integration/Mobile_API/mobile_api_NOC/tt_troubleticket",
+          "protocol": "https",
+          "host": [
+            "104a-mx",
+            "teleows",
+            "com"
+          ],
+          "path": [
+            "adc-intg",
+            "api",
+            "rest",
+            "v1",
+            "Third-Party_OM_Integration",
+            "Mobile_API",
+            "mobile_api_NOC",
+            "tt_troubleticket"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
